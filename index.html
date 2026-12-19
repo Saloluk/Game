@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Svjetlonoša">
+<meta name="theme-color" content="#0b0f2a">
+<title>Svjetlonoša</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div><span class="label">Bodovi</span><span id="hudScore">0</span></div>
+  <div id="hudShield"></div>
+  <div><span class="label">Iskre</span><span id="hudSparks">0</span></div>
+</div>
+
+<section id="menu" class="screen">
+  <h1>Svjetlonoša</h1>
+  <p class="tagline">Vodi svjetlo kroz noć. Skupljaj iskre, izbjegavaj krhotine tame.</p>
+  <div class="stats">
+    <div><span class="label">Rekord</span><b id="menuBest">0</b></div>
+    <div><span class="label">Iskre</span><b id="menuSparks">0</b></div>
+  </div>
+  <button id="btnPlay" class="primary">Igraj</button>
+  <button id="btnShop">Nadogradnje</button>
+  <button id="btnSettings">Postavke</button>
+  <p id="installHint" class="hint hidden">Savjet: u Safariju dodirni <b>Dijeli</b> pa <b>Dodaj na početni zaslon</b> da igra radi kao aplikacija.</p>
+  <p class="version">v<span id="version"></span></p>
+</section>
+
+<section id="shop" class="screen hidden">
+  <h2>Nadogradnje</h2>
+  <p class="stats-line">Imaš <b id="shopSparks">0</b> iskri</p>
+  <div id="shopList"></div>
+  <button class="back">Natrag</button>
+</section>
+
+<section id="settings" class="screen hidden">
+  <h2>Postavke</h2>
+  <label class="row"><span>Zvuk</span><input type="checkbox" id="optSound"></label>
+  <label class="row"><span>Vibracija</span><input type="checkbox" id="optVibration"></label>
+  <h3>Sigurnosna kopija napretka</h3>
+  <p class="hint">Kopiraj kod i spremi ga negdje. Njime vraćaš napredak na novom mobitelu.</p>
+  <button id="btnExport">Kopiraj kod napretka</button>
+  <button id="btnImport">Učitaj kod napretka</button>
+  <p id="settingsMsg" class="hint"></p>
+  <button class="back">Natrag</button>
+</section>
+
+<section id="over" class="screen hidden">
+  <h2>Svjetlo se ugasilo</h2>
+  <div class="stats">
+    <div><span class="label">Bodovi</span><b id="overScore">0</b></div>
+    <div><span class="label">Iskre</span><b id="overSparks">+0</b></div>
+  </div>
+  <p id="overRecord" class="record hidden">Novi rekord!</p>
+  <button id="btnAgain" class="primary">Ponovno</button>
+  <button id="btnMenu">Izbornik</button>
+</section>
+
+<script src="save.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

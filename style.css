@@ -1,0 +1,53 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden; background: #0b0f2a; color: #f3f0ff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", sans-serif;
+  -webkit-user-select: none; user-select: none; touch-action: none; overscroll-behavior: none;
+}
+canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; }
+.hidden { display: none !important; }
+
+#hud {
+  position: fixed; left: 0; right: 0; top: 0;
+  padding: calc(env(safe-area-inset-top) + 10px) 18px 10px;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  font-weight: 700; font-size: 22px; pointer-events: none; text-shadow: 0 2px 6px #000a;
+}
+#hud div { display: flex; flex-direction: column; align-items: center; }
+#hudShield { color: #8fe3ff; font-size: 20px; letter-spacing: 2px; }
+.label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; opacity: .7; }
+
+.screen {
+  position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; padding: calc(env(safe-area-inset-top) + 20px) 28px calc(env(safe-area-inset-bottom) + 20px);
+  background: radial-gradient(ellipse at 50% 30%, #1d2466cc, #0b0f2af0 70%);
+  overflow-y: auto; touch-action: pan-y;
+}
+h1 { font-size: 44px; margin: 0; background: linear-gradient(#fff6c8, #ffb547); -webkit-background-clip: text; background-clip: text; color: transparent; }
+h2 { font-size: 30px; margin: 0 0 6px; }
+h3 { font-size: 17px; margin: 18px 0 0; }
+.tagline { text-align: center; opacity: .8; max-width: 300px; margin: 0 0 8px; }
+.stats { display: flex; gap: 36px; margin: 6px 0 12px; }
+.stats div { display: flex; flex-direction: column; align-items: center; }
+.stats b { font-size: 30px; }
+.stats-line { margin: 0; }
+button {
+  width: 100%; max-width: 300px; padding: 15px; border: 0; border-radius: 16px;
+  font: inherit; font-size: 18px; font-weight: 700; color: #f3f0ff; background: #2a3280;
+}
+button:active { transform: scale(.97); }
+button.primary { background: linear-gradient(#ffd36b, #ff9f2e); color: #2b1600; font-size: 22px; }
+button:disabled { opacity: .45; }
+.hint { font-size: 14px; opacity: .75; text-align: center; max-width: 320px; margin: 4px 0; }
+.version { position: absolute; bottom: calc(env(safe-area-inset-bottom) + 8px); font-size: 12px; opacity: .4; margin: 0; }
+.record { color: #ffd36b; font-weight: 800; font-size: 20px; margin: 0; }
+.row { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 300px; font-size: 18px; padding: 8px 0; }
+.row input { width: 24px; height: 24px; }
+
+#shopList { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 320px; }
+.item { background: #1a2058; border-radius: 16px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; }
+.item .info { flex: 1; }
+.item .name { font-weight: 700; }
+.item .desc { font-size: 13px; opacity: .75; }
+.item .lvl { font-size: 12px; color: #ffd36b; }
+.item button { width: auto; min-width: 84px; padding: 10px 12px; font-size: 15px; }
